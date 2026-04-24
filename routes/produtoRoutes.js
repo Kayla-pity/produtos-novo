@@ -1,19 +1,17 @@
-// routes/produtosRoutes.js 
 const express = require('express'); 
 const router = express.Router(); 
-const produtosController = require('../controllers/produtoController'); 
+const produtoController = require('../controller/produtoControllers');
 
-// Lista todos os produtos
-router.get('/', produtosController.getProduct); 
-router.get('/buscar', produtosController.searchProducts);
+router.get('/', produtoController.getProduto); 
  
-// Cria um novo produto
-router.post('/', produtosController.createProduct); 
+router.get('/buscar', produtoController.buscarProduto);
  
-// Atualiza um produto pelo ID
-router.put('/:id', produtosController.updateProduct); 
+router.post('/', produtoController.createProduto); 
  
-// Remove um produto pelo ID
-router.delete('/:id', produtosController.deleteProduct); 
+
+router.put('/:id', produtoController.updateProduto); 
+ 
+
+router.delete('/:id', produtoController.deleteProduto); 
  
 module.exports = router;

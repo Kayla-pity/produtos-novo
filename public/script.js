@@ -9,7 +9,7 @@ let produtoEmEdicao = null;
 // ========================================
 
 // Mostra uma mensagem modal
-function mostrarMensagem(mensagem, tipo = 'info') {
+function mostrarMensagem(mensagem, tipo = 'Info') {
     const modal = document.getElementById('modalMessage');
     const modalText = document.getElementById('modalText');
     
@@ -43,7 +43,7 @@ function limparFormulario() {
 // ========================================
 
 // Busca todos os produtos
-async function carregarprodutosinfo() {
+async function carregarprodutosInfo() {
     const loadingMessage = document.getElementById('loadingMessage');
     const emptyMessage = document.getElementById('emptyMessage');
     const produtoList = document.getElementById('produtoList');
@@ -52,34 +52,34 @@ async function carregarprodutosinfo() {
     produtoList.innerHTML = '';
     
     try {
-        const resposta = await fetch('/produtosinfo');
+        const resposta = await fetch('/produtosInfo');
         
         if (!resposta.ok) {
-            throw new Error('Erro ao buscar produtosinfo');
+            throw new Error('Erro ao buscar produtosInfo');
         }
         
-        const produtosinfo = await resposta.json();
+        const produtosInfo = await resposta.json();
         loadingMessage.style.display = 'none';
         
-        if (produtosinfo.length === 0) {
+        if (produtosInfo.length === 0) {
             emptyMessage.style.display = 'block';
             produtoList.innerHTML = '';
         } else {
             emptyMessage.style.display = 'none';
-            exibirTabela(produtosinfo);
+            exibirTabela(produtosInfo);
         }
     } catch (erro) {
         loadingMessage.style.display = 'none';
         emptyMessage.style.display = 'block';
         console.error('Erro:', erro);
-        mostrarMensagem('Erro ao carregar os produtosinfo. Tente novamente.', 'erro');
+        mostrarMensagem('Erro ao carregar os produtosInfo. Tente novamente.', 'erro');
     }
 }
 
 // Cria um novo produto
 async function criarproduto(dados) {
     try {
-        const resposta = await fetch('/produtosinfo', {
+        const resposta = await fetch('/produtosInfo', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -95,7 +95,7 @@ async function criarproduto(dados) {
         const novoproduto = await resposta.json();
         mostrarMensagem('produto cadastrado com sucesso!', 'sucesso');
         limparFormulario();
-        carregarprodutosinfo();
+        carregarprodutosInfo();
         
     } catch (erro) {
         console.error('Erro:', erro);
@@ -106,7 +106,7 @@ async function criarproduto(dados) {
 // Atualiza um produto
 async function atualizarproduto(id, dados) {
     try {
-        const resposta = await fetch(`/produtosinfo/${id}`, {
+        const resposta = await fetch(`/produtosInfo/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -122,7 +122,7 @@ async function atualizarproduto(id, dados) {
         const produtoAtualizado = await resposta.json();
         mostrarMensagem('produto atualizado com sucesso!', 'sucesso');
         limparFormulario();
-        carregarprodutosinfo();
+        carregarprodutosInfo();
         
     } catch (erro) {
         console.error('Erro:', erro);
@@ -131,13 +131,13 @@ async function atualizarproduto(id, dados) {
 }
 
 // Deleta um produto
-async function deletarproduto(idprod) {
+async function deletarproduto(id) {
     if (!confirm('Tem certeza que deseja deletar este produto?')) {
         return;
     }
     
     try {
-        const resposta = await fetch(`/produtosinfo/${idprod}`, {
+        const resposta = await fetch(`/produtosInfo/${id}`, {
             method: 'DELETE'
         });
         
@@ -147,7 +147,7 @@ async function deletarproduto(idprod) {
         }
         
         mostrarMensagem('produto removido com sucesso!', 'sucesso');
-        carregarprodutosinfo();
+        carregarprodutosInfo();
         
     } catch (erro) {
         console.error('Erro:', erro);
@@ -159,8 +159,8 @@ async function deletarproduto(idprod) {
 // EXIBIÇÃO DE DADOS
 // ========================================
 
-// Exibe a tabela de produtosinfo
-function exibirTabela(produtosinfo) {
+// Exibe a tabela de produtosInfo
+function exibirTabela(produtosInfo) {
     const produtoList = document.getElementById('produtoList');
     
     let html = `
@@ -168,9 +168,9 @@ function exibirTabela(produtosinfo) {
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>nomeProd</th>
+                    <th>nomeprod</th>
                     <th>preco</th>
-                    <th>catProd</th>
+                    <th>catprod</th>
                     <th>modelo</th>
                     <th>Fabricante</th>
                     <th>Estoque</th>
@@ -181,20 +181,20 @@ function exibirTabela(produtosinfo) {
             <tbody>
     `;
     
-    produtosinfo.forEach(produtoInfo => {
+    produtosInfo.forEach(produtosInfo => {
         html += `
             <tr>
-                <td>#${produtoInfo.idprod}</td>
-                <td>${produtoInfo.nomeprod}</td>
-                <td>${produtoInfo.preco}</td>
-                <td>${produtoInfo.catprod}</td>
-                <td>${produtoInfo.modelo}</td>
-                <td>${produtoInfo.fabricante}</td>
-                <td>${produtoInfo.estoque}</td>
-                <td>${produtoInfo.locall}</td>
+                <td>#${produtosInfo.id}</td>
+                <td>${produtosInfo.nomeprod}</td>
+                <td>${produtosInfo.preco}</td>
+                <td>${produtosInfo.catprod}</td>
+                <td>${produtosInfo.modelo}</td>
+                <td>${produtosInfo.fabricante}</td>
+                <td>${produtosInfo.estoque}</td>
+                <td>${produtosInfo.locall}</td>
                 <td class="acoes">
-                    <button class="btn btn-edit" onclick="editarproduto(${produtoInfo.id}, '${produtoInfo.nomeprod}', '${produtoInfo.preco}', '${produtoInfo.catprod}', '${produtoInfo.modelo}', '${produtoInfo.fabricante}', '${produtoInfo.estoque}', '${produtoInfo.locall}')">✏️ Editar</button>
-                    <button class="btn btn-danger" onclick="deletarproduto(${produtoInfo.id})">🗑️ Deletar</button>
+                    <button class="btn btn-edit" onclick="editarproduto(${produtosInfo.id}, '${produtosInfo.nomeprod}', '${produtosInfo.preco}', '${produtosInfo.catprod}', '${produtosInfo.modelo}', '${produtosInfo.fabricante}', '${produtosInfo.estoque}', '${produtosInfo.locall}')">✏️ Editar</button>
+                    <button class="btn btn-danger" onclick="deletarproduto(${produtosInfo.id})">🗑️ Deletar</button>
                 </td>
             </tr>
         `;
@@ -209,18 +209,18 @@ function exibirTabela(produtosinfo) {
 }
 
 // Carrega os dados do produto no formulário para edição
-function editarproduto(idprod, nomeProd, preco, catProd, modelo, fabricante, estoque, locall) {
-    produtoEmEdicao = idprod;
+function editarproduto(id, nomeprod, preco, catprod, modelo, fabricante, estoque, locall) {
+    produtoEmEdicao = id;
     
-    document.getElementById('nomeprod').value = nomeProd;
+    document.getElementById('nomeprod').value = nomeprod;
     document.getElementById('preco').value = preco;
-    document.getElementById('catProd').value = catProd;
+    document.getElementById('catprod').value = catprod;
     document.getElementById('modelo').value = modelo;
     document.getElementById('fabricante').value = fabricante;
     document.getElementById('estoque').value = estoque;
     document.getElementById('locall').value = locall;
     
-    document.querySelector('.form-section h2').textContent =` Editando produto #${id}`;
+    document.querySelector('.form-section h2').textContent = `Editando produto #${id}`;
     
     // Scroll até o formulário
     document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
@@ -230,8 +230,8 @@ function editarproduto(idprod, nomeProd, preco, catProd, modelo, fabricante, est
 // BUSCA E FILTRO
 // ========================================
 
-// Busca produtosinfo no backend
-async function buscarprodutosinfo(tipo, valor) {
+// Busca produtosInfo no backend
+async function buscarprodutosInfo(tipo, valor) {
     const loadingMessage = document.getElementById('loadingMessage');
     const emptyMessage = document.getElementById('emptyMessage');
     const produtoList = document.getElementById('produtoList');
@@ -243,29 +243,29 @@ async function buscarprodutosinfo(tipo, valor) {
         const resposta = await fetch(`/produtosInfo/buscar?tipo=${tipo}&valor=${encodeURIComponent(valor)}`);
         
         if (!resposta.ok) {
-            throw new Error('Erro ao buscar produtosinfo');
+            throw new Error('Erro ao buscar produtosInfo');
         }
         
-        const produtosinfo = await resposta.json();
+        const produtosInfo = await resposta.json();
         loadingMessage.style.display = 'none';
         
-        if (produtosinfo.length === 0) {
+        if (produtosInfo.length === 0) {
             emptyMessage.style.display = 'block';
             produtoList.innerHTML = '';
         } else {
             emptyMessage.style.display = 'none';
-            exibirTabela(produtosinfo);
+            exibirTabela(produtosInfo);
         }
     } catch (erro) {
         loadingMessage.style.display = 'none';
         emptyMessage.style.display = 'block';
         console.error('Erro:', erro);
-        mostrarMensagem('Erro ao buscar os produtosinfo. Tente novamente.', 'erro');
+        mostrarMensagem('Erro ao buscar os produtosInfo. Tente novamente.', 'erro');
     }
 }
 
-// Filtra produtosinfo pela busca (agora busca no backend)
-function filtrarprodutosinfo() {
+// Filtra produtosInfo pela busca (agora busca no backend)
+function filtrarprodutosInfo() {
     const searchInput = document.getElementById('searchInput');
     const searchType = document.getElementById('searchType');
     const valor = searchInput.value.trim();
@@ -275,7 +275,7 @@ function filtrarprodutosinfo() {
         carregarprodutosinfo();
     } else {
         // Busca no backend
-        buscarprodutosinfo(searchType.value, valor);
+        buscarprodutosInfo(searchType.value, valor);
     }
 }
 
@@ -284,8 +284,8 @@ function filtrarprodutosinfo() {
 // ========================================
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Carrega os produtosinfo ao abrir a página
-    carregarprodutosinfo();
+    // Carrega os produtosInfo ao abrir a página
+    carregarprodutosInfo();
     
     // Formulário de envio
     document.getElementById('produtoForm').addEventListener('submit', async function(e) {
@@ -318,15 +318,15 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btnLimpar').addEventListener('click', limparFormulario);
     
     // Botão Recarregar Lista
-    document.getElementById('btnRecarregar').addEventListener('click', carregarprodutosinfo);
+    document.getElementById('btnRecarregar').addEventListener('click', carregarprodutosInfo);
     
     // Botão Buscar
-    document.getElementById('btnBuscar').addEventListener('click', filtrarprodutosinfo);
+    document.getElementById('btnBuscar').addEventListener('click', filtrarprodutosInfo);
     
     // Busca em tempo real (opcional, pode ser removido se quiser apenas botão)
     document.getElementById('searchInput').addEventListener('keyup', function(e) {
         if (e.key === 'Enter') {
-            filtrarprodutosinfo();
+            filtrarprodutosInfo();
         }
     });
     

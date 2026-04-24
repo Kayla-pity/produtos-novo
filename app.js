@@ -1,18 +1,15 @@
 const express = require('express'); 
-const path = require('path');
 const app = express(); 
-const produtosRoutes = require('./routes/produtosRoutes');  
- 
-// Middleware para interpretar JSON no corpo das requisições 
-app.use(express.json()); 
+const produtoRoutes = require('./routes/produtoRoutes');  
 
-// Serve os arquivos estáticos do front-end 
-app.use(express.static(path.join(__dirname, 'public')));
- 
-// Rotas da API de produtos 
-app.use('/produtos', produtosRoutes);  
- 
-// Inicia o servidor na porta 3000 
+app.use(express.static('public'));
+
+app.use(express.json()); 
+// Servir arquivos estáticos da pasta 'public'
+
+app.use('/produtosInfo', produtoRoutes);  
+
+
 app.listen(3000, () => { 
     console.log('Servidor rodando em http://localhost:3000'); 
-}); 
+});
